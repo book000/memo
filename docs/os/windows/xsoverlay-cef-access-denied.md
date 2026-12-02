@@ -11,9 +11,7 @@ XSOverlay で左手首のオーバーレイや VRCX の通知が出なくなっ�
 
 ## 原因
 
-XSOverlay の UI は CEF（Chromium Embedded Framework）で動いている。Chromium の子プロセスは、サンドボックスのために権限を絞った状態で起動する。この権限では、インストールフォルダに `ALL APPLICATION PACKAGES` の読み取り権限がないと `libcef.dll` を開けず、ACCESS DENIED になる。
-
-子プロセスは代わりの検索先（System32 や PATH）も探すが、そこに `libcef.dll` はない。結局 `STATUS_DLL_NOT_FOUND` で落ちる。
+XSOverlay の UI は CEF（Chromium Embedded Framework）で動いている。Chromium の子プロセスは、サンドボックスのために権限を絞った状態で起動する。この権限では、インストールフォルダに `ALL APPLICATION PACKAGES` の読み取り権限がないと `libcef.dll` を開けず、ACCESS DENIED になる。子プロセスは代わりの検索先（System32 や PATH）も探すが、そこに `libcef.dll` はない。結局 `STATUS_DLL_NOT_FOUND` で落ちる。
 
 Process Monitor で、子プロセスが `libcef.dll` を開こうとして ACCESS DENIED になる様子を確認した。公式 CEF（111.2.6）のサンプルアプリでも、非管理者ユーザーで同じ権限条件にすると同じ落ち方を再現できた。権限をつけると正常に起動した。
 
@@ -31,9 +29,7 @@ icacls "S:\Game\Steam\steamapps\common\XSOverlay_Beta" /grant *S-1-15-2-1:(OI)(C
 
 ## 更新後に再発した場合
 
-Steam の更新やブランチの切り替えでファイルが入れ替わると、権限が元に戻ることがある。Steam は新しいファイルを一時フォルダ（`steamapps\downloading`）に落としてから移動するので、移動後のファイルには、フォルダに付けた権限が引き継がれない。
-
-このときは GPU プロセスだけが `0xC0000022`（`STATUS_ACCESS_DENIED`）で落ちる。
+Steam の更新やブランチの切り替えでファイルが入れ替わると、権限が元に戻ることがある。Steam は新しいファイルを一時フォルダ（`steamapps\downloading`）に落としてから移動するので、移動後のファイルには、フォルダに付けた権限が引き継がれない。このときは GPU プロセスだけが `0xC0000022`（`STATUS_ACCESS_DENIED`）で落ちる。
 
 恒久対処として、`steamapps` フォルダ全体（`downloading`、`common`、`temp` を含む）に、継承ありで同じ権限を付けた。以降にダウンロードされるファイルは、最初から権限を持つ。コマンドは前節の `icacls` と同じ形式で、対象のパスだけ `steamapps` フォルダにする。
 
