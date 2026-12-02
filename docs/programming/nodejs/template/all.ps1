@@ -259,16 +259,12 @@ Write-Output "Created .fixpackrc"
 New-Item -Force .devcontainer -ItemType Directory
 
 $postCreateCommands = @(
-  # corepackを使うためpnpmとyarnをアンインストールする
+  # 既存のpnpmとyarnをアンインストールする
   "sudo npm uninstall -g pnpm yarn",
   # nodeユーザーにnode_modulesと.pnpm-storeの所有権を付与する
   "sudo chown node node_modules .pnpm-store",
-  # corepack をインストール
-  "sudo npm install -g corepack@latest",
-  # corepackを有効化
-  "sudo corepack enable",
-  # corepackでパッケージマネージャーをインストールする
-  "corepack install",
+  # corepackを使わず、npmでpnpmをインストールする
+  "sudo npm install -g pnpm@12.24.0",
   # 依存関係をインストールする
   "pnpm install",
 )
