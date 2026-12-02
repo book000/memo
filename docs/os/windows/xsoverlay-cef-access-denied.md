@@ -1,6 +1,6 @@
 # XSOverlay の Chromium 子プロセスが起動直後に落ちる
 
-XSOverlay で左手首のオーバーレイや VRCX の通知が出なくなったときの原因と対処のメモ。別ドライブの Steam ライブラリにインストールしていると起きる。
+XSOverlay で左手首のオーバーレイや VRCX の通知が出なくなったときの原因と対処のメモ。別ドライブの Steam ライブラリにインストールしていると起きることがある。
 
 ## 症状
 
@@ -21,7 +21,7 @@ C ドライブの Program Files 配下には、この権限が標準で付いて
 
 ## 対処
 
-管理者権限のコマンドプロンプトで、インストールフォルダ全体に読み取り権限をつける。
+インストールフォルダ全体に読み取り権限をつける。
 
 ```text
 icacls "S:\Game\Steam\steamapps\common\XSOverlay_Beta" /grant *S-1-15-2-1:(OI)(CI)RX /T
@@ -35,11 +35,7 @@ Steam の更新やブランチの切り替えでファイルが入れ替わる�
 
 このときは GPU プロセスだけが `0xC0000022`（`STATUS_ACCESS_DENIED`）で落ちる。
 
-恒久対処として、`steamapps` フォルダ全体（`downloading`、`common`、`temp` を含む）に、継承ありで同じ権限を付けた。以降にダウンロードされるファイルは、最初から権限を持つ。
-
-```text
-icacls "S:\Game\Steam\steamapps" /grant *S-1-15-2-1:(OI)(CI)RX /T
-```
+恒久対処として、`steamapps` フォルダ全体（`downloading`、`common`、`temp` を含む）に、継承ありで同じ権限を付けた。以降にダウンロードされるファイルは、最初から権限を持つ。コマンドは前節の `icacls` と同じ形式で、対象のパスだけ `steamapps` フォルダにする。
 
 ## 補足
 
