@@ -25,6 +25,10 @@ jobs:
     name: Node CI
     uses: book000/templates/.github/workflows/reusable-nodejs-ci-pnpm.yml@master
     with:
+      # depcheck を無効化している理由:
+      # textlint のルール類は .textlintrc 経由で読み込まれ、静的解析では参照が見えないため unused dependencies として誤検知される。
+      # docs 内のサンプルコードも missing dependencies として誤検知される。
+      # ignores に全件を列挙すると depcheck 自体が無意味になるため、無効化している。
       disabled-jobs: depcheck
 
   audit:
