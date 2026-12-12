@@ -40,7 +40,7 @@
     "textlint-rule-preset-ai-writing": "1.1.0",
     "textlint-rule-preset-ja-spacing": "3.1.0",
     "textlint-rule-preset-ja-technical-writing": "12.1.0",
-    "textlint-rule-preset-smarthr": "1.39.0",
+    "textlint-rule-preset-smarthr": "1.40.0",
     "textlint-rule-prh": "6.1.1"
   },
   "packageManager": "pnpm@12.28.0+sha512.1dbe73bc3b975a92803cb58b5e65e761ac22e60990e6bc5b5d89b73df616eec74aaee5f83290ddd628fec2988fe869fbfb88117f68a2c86c5d125bdab7321369"
