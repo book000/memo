@@ -1,4 +1,4 @@
 overrides:
-  textlint>glob: 15.0.17
+  textlint>glob: 15.0.18
 patchedDependencies:
   chrono-node@1.4.9: patches/chrono-node@1.4.9.patch
